@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Horizon 60</string>
+    <string name="title_activity_main">Horizon 60</string>
+    <string name="package_name">com.horizon60.app</string>
+    <string name="custom_url_scheme">com.horizon60.app</string>
+</resources>

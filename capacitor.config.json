@@ -1,0 +1,8 @@
+{
+  "appId": "com.horizon60.app",
+  "appName": "Horizon 60",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horizon 60 — Time & Future-Optimising Tracker</title>
+  <meta name="description" content="Lightweight tracker for days, weeks, and years remaining until age 60, with 90-day sprints, age milestones, and life-in-weeks grid." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">60</div>
+        <div>
+          <h1>Horizon 60</h1>
+          <p class="subtitle" id="header-span-label">Born 16 Jun 2001 &rarr; Target 16 Jun 2061</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost" id="btn-theme" aria-label="Toggle color theme">
+          <span id="theme-icon" aria-hidden="true">&#9788;</span>
+          <span id="theme-label">Light</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-settings" aria-expanded="false" aria-controls="settings-panel">
+          Settings
+        </button>
+      </div>
+    </header>
+
+    <section id="settings-panel" class="card settings-panel hidden" aria-label="Configuration">
+      <div class="settings-grid">
+        <label class="field">
+          <span>Date of Birth</span>
+          <input type="date" id="input-dob" />
+        </label>
+        <label class="field">
+          <span>Target Age (Years)</span>
+          <input type="number" id="input-target-age" min="1" max="120" step="1" />
+        </label>
+        <div class="settings-buttons">
+          <button type="button" class="btn btn-secondary" id="btn-export">Export JSON</button>
+          <label class="btn btn-secondary file-btn">
+            Import JSON
+            <input type="file" id="input-import" accept="application/json" hidden />
+          </label>
+          <button type="button" class="btn btn-danger" id="btn-reset">Reset Default</button>
+        </div>
+      </div>
+      <p id="settings-error" class="error-text" role="alert"></p>
+    </section>
+
+    <main class="main-grid">
+      <!-- Primary Countdown Hero -->
+      <section class="card hero-card" aria-label="Remaining Time to Target Age">
+        <div class="hero-top">
+          <div>
+            <span class="eyebrow" id="current-age-label">Current Age: --</span>
+            <h2 class="hero-headline" id="hero-headline">Time Left to Reach Age 60</h2>
+          </div>
+          <div class="live-clock-pill" title="Exact remaining hours, minutes, seconds">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="live-hms">00:00:00</span>
+            <span class="pill-suffix">today's tick</span>
+          </div>
+        </div>
+
+        <div class="primary-stats">
+          <article class="stat-tile stat-years">
+            <span class="stat-label">Years Left</span>
+            <strong class="stat-value" id="stat-years-exact">--</strong>
+            <span class="stat-sub" id="stat-ymd-breakdown">--y --m --d exact</span>
+          </article>
+
+          <article class="stat-tile stat-weeks">
+            <span class="stat-label">Weeks Left</span>
+            <strong class="stat-value" id="stat-weeks-full">--</strong>
+            <span class="stat-sub" id="stat-weeks-sub">-- exact weeks</span>
+          </article>
+
+          <article class="stat-tile stat-days">
+            <span class="stat-label">Days Left</span>
+            <strong class="stat-value" id="stat-days-left">--</strong>
+            <span class="stat-sub" id="stat-hours-sub">-- hours left</span>
+          </article>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progress-lived-text">0.00% lived</span>
+            <span id="progress-remaining-text">100.00% future horizon</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="life-progress-bar">
+            <div class="progress-fill" id="life-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="horizon-strip">
+          <div class="mini-metric">
+            <span class="mini-label">90-Day Sprints Left</span>
+            <strong id="mini-sprints">--</strong>
+          </div>
+          <div class="mini-metric">
+            <span class="mini-label">Weekends Left</span>
+            <strong id="mini-weekends">--</strong>
+          </div>
+          <div class="mini-metric">
+            <span class="mini-label">Months Left</span>
+            <strong id="mini-months">--</strong>
+          </div>
+          <div class="mini-metric">
+            <span class="mini-label">Birthdays Left</span>
+            <strong id="mini-birthdays">--</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active 90-Day Sprint & Milestones -->
+      <section class="card planner-card" aria-label="90-Day Sprint and Milestones">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Execution Horizon</span>
+            <h2>Current 90-Day Sprint &amp; Milestones</h2>
+          </div>
+        </div>
+
+        <div class="sprint-box">
+          <div class="sprint-top">
+            <span class="sprint-badge">1 of <span id="sprint-total-badge">--</span> sprints left</span>
+            <div class="sprint-counter">
+              <span id="sprint-days-count">0</span> / 90 days locked
+              <button type="button" class="btn btn-xs btn-accent" id="btn-log-day">+1 Day</button>
+              <button type="button" class="btn btn-xs btn-ghost" id="btn-reset-sprint" title="Reset 90-day counter">Reset</button>
+            </div>
+          </div>
+          <label class="field">
+            <span class="sr-only">Current 90-day focus</span>
+            <input type="text" id="input-sprint-focus" maxlength="140" placeholder="Define your highest-leverage 90-day focus..." />
+          </label>
+        </div>
+
+        <div class="milestones-section">
+          <div class="milestones-header">
+            <h3>Future Age Milestones</h3>
+          </div>
+          <ul class="milestone-list" id="milestone-list"></ul>
+
+          <form class="milestone-form" id="milestone-form">
+            <input type="number" id="new-ms-age" min="1" max="120" placeholder="Age" required />
+            <input type="text" id="new-ms-title" maxlength="60" placeholder="Milestone title (e.g., Financial Independence)" required />
+            <button type="submit" class="btn btn-secondary">Add</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Life in Weeks Grid -->
+      <section class="card matrix-card" aria-label="Life in Weeks Matrix">
+        <div class="matrix-header">
+          <div>
+            <span class="eyebrow">Visual Perspective</span>
+            <h2>Life in Weeks (<span id="matrix-total-weeks">3,120</span> Weeks Grid)</h2>
+          </div>
+          <div class="matrix-legend">
+            <span><i class="swatch swatch-lived"></i> Lived</span>
+            <span><i class="swatch swatch-current"></i> This Week</span>
+            <span><i class="swatch swatch-future"></i> Future</span>
+            <span><i class="swatch swatch-milestone"></i> Milestone Year</span>
+          </div>
+        </div>
+
+        <div class="matrix-inspector" id="matrix-inspector">
+          Hover or focus any week cell to inspect its calendar date and age.
+        </div>
+
+        <div class="matrix-scroll">
+          <div class="life-matrix" id="life-matrix" role="grid" aria-label="Years and weeks grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Zero dependencies &middot; Local-first storage &middot; Built for intentional longevity</p>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "horizon-60",
+  "version": "1.0.0",
+  "description": "Lightweight time and future-optimising tracker to age 60",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node scripts/build-web.mjs",
+    "cap:sync": "npm run build && npx cap sync android",
+    "test": "node --test tests/timeMath.test.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^9.2.0"
+  }
+}

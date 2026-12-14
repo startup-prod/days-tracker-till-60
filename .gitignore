@@ -1,0 +1,13 @@
+node_modules/
+www/
+.DS_Store
+
+# Android build artifacts (keep android/ wrapper & config tracked)
+android/.gradle/
+android/app/build/
+android/build/
+android/captures/
+android/local.properties
+android/.idea/
+*.apk
+*.aab
